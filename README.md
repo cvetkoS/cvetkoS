@@ -164,6 +164,204 @@ Car maintenance app for drivers in Serbia. Add a car with one photo of the regis
 
 ---
 
+### van-insurance-journey (Client Project · NDA)
+
+Online quote-and-buy journey for commercial van insurance (client under NDA), from vehicle details to live quotes and card payment. I took it from a prototype on mock data to live with payments in two months, then kept improving it after launch.
+
+**Key Highlights:**
+- Connected the prototype to the live insurance system for vehicle lookup by registration plate, address search and quotes
+- Added a path for business customers and eligibility questions after the quote that send unusual cases to the call centre
+- Reworked the quote page to show member and non-member prices side by side
+- Built card payment on an embedded secure payment page, so card details never touch the app. Declined cards and bank checks are handled
+- Set up analytics behind cookie consent, then used it after launch to see where people dropped out of the journey
+- Wrote all the Playwright end-to-end tests and most of the unit tests, with minimum test coverage enforced automatically
+
+**Tech:** React, TypeScript, Redux Toolkit, RTK Query, React Router, Vite, React Hook Form, Zod, React Aria, Framer Motion, @react-pdf/renderer, Amplitude, Google Tag Manager, MSW, Playwright, Vitest, Knip, pnpm, GitHub Actions, Docker, Nginx
+
+---
+
+### medical-screening-integration (Client Project · NDA)
+
+Medical screening for travel insurance (client under NDA): customers with a pre-existing condition used to have to phone in, and now they are screened and priced online. I did the investigation, the design and most of the build.
+
+**Key Highlights:**
+- Traced the quote flow across about ten codebases and found the medical questions came after the price was set. Moving them earlier made the rest possible
+- Wrote the WordPress plugin in PHP, with screening results checked on the server
+- Added screening for each traveller on a policy, priced on the highest risk, and tested it across browsers and screen sizes
+- Kept health data encrypted, deleted it on a schedule and limited which staff can see it
+- Found the real cause of a quote failure that had been blamed on network blocking for weeks
+- Wrote the release scripts, which deploy in stages, take a backup first and roll back automatically when a check fails
+
+**Tech:** PHP, WordPress, WooCommerce, MySQL, n8n, OAuth, JavaScript, Python, Bash, Playwright, GitHub Actions
+
+---
+
+### travel-insurance-journey (Client Project · NDA)
+
+A React version of a travel insurance quote journey (client under NDA), built alongside the live site. It covers everything from trip details and medical screening to the quote for annual, single-trip and backpacker cover.
+
+**Key Highlights:**
+- Stops people skipping ahead, and clears the quote when someone edits an answer that changes the price
+- Most tests compare it with the live site: every mix of trip, destination and travellers must send the same quote request
+- The browser tests also run against the real test pricing system on desktop and mobile, with automated accessibility checks
+- Before writing code, I documented how the existing system worked, from the pricing service to the old frontend
+
+**Tech:** React, TypeScript, Redux Toolkit, RTK Query, React Router, React Hook Form, React Aria, Vite, SCSS, MSW, Vitest, Playwright, axe-core, Knip, pnpm
+
+---
+
+### car-service-booking (Client Project · NDA)
+
+Online car service booking (client under NDA): look up the vehicle, pick a service with member pricing, choose a drop-off slot and confirm. I joined right after go-live and handled the frontend through the post-launch work.
+
+**Key Highlights:**
+- Rewrote the five booking steps and removed unused code and dependencies
+- Fixed bugs that hit real bookings, such as hardcoded drop-off times that could book the wrong slot
+- Fixed a blank screen on iOS 14 and added a build check so it cannot come back
+- Fixed the analytics, took personal data out of tracking and added logging for each step of the journey
+- Filled in the missing tests and added a scheduled check that opens an issue when the live API stops matching the test mocks
+
+**Tech:** React, TypeScript, Vite, React Router, TanStack Query, Zustand, Zod, React Hook Form, Tailwind CSS, SCSS, MSW, Jest, Playwright, Knip, Azure Application Insights, Google Tag Manager, Docker, Nginx, GitHub Actions
+
+---
+
+### insurance-test-automation-platform (Client Project · NDA)
+
+Test automation for a marine insurer (client under NDA) across a web claims app, an old desktop underwriting app and the data warehouse behind them. All of it runs unattended on self-hosted build servers.
+
+**Key Highlights:**
+- The desktop app runs as a remote window with nothing to hook into, so I automated it by reading the screen and simulating clicks
+- Background tasks close idle and upgrade pop-ups, so overnight runs finish on their own
+- Underwriting tests go from a new agreement to premium and documents, then check the generated cover note and invoice
+- Claims tests pass a claim between business roles, each with its own login
+- Data warehouse checks are read-only, with a guard that blocks any write to production
+- Test evidence exports to Excel with personal data pseudonymised and formulas made safe to open
+
+**Tech:** Playwright, TypeScript, Node.js, nut.js, Tesseract OCR, PowerShell, Trino, GitHub Actions, Knip, ESLint
+
+---
+
+### sap-policy-test-framework (Client Project · NDA)
+
+Playwright test framework for an SAP-based insurance policy system (client under NDA). Helpers handle the nested frames and Windows domain login, so the tests stay easy to read.
+
+**Key Highlights:**
+- Helpers reach elements through several levels of nested frames, and the domain login is set up once
+- Tests cover policy servicing, beneficiaries, commission checks and medical exclusions
+- Test data comes live from the database, so the same tests run in both test environments
+- API tests for the connections between SAP modules, and a custom reporter that sends results to Jira
+
+**Tech:** Playwright, Selenium, TypeScript, MS SQL Server, PostgreSQL, Jira Xray, ESLint, Knip
+
+---
+
+### setup-dev-environment (Client Project · NDA)
+
+PowerShell scripts that set up the whole development environment for a large microservices platform. One command clones 16+ repositories, configures 20+ services, sets up the web server and databases, and installs the tools.
+
+**Key Highlights:**
+- Keeps all the service repositories up to date, switches branches and flags merge conflicts
+- Sets up the local web server with certificates and custom domains, which used to take hours by hand
+- Runs database migrations on MySQL and SQL Server, so every developer has the same database structure
+- Cut new developer setup from several days to a few hours
+
+**Tech:** PowerShell, DevOps, IIS, MS SQL Server, MySQL, .NET Core, Flyway, NuGet, Chocolatey
+
+---
+
+### e2e-automated-testing (Client Project · NDA)
+
+A Playwright test framework I built for a legal-tech platform, covering sign-in, document workflows and real-time collaboration. Test helpers talk to the app through its GraphQL API.
+
+**Key Highlights:**
+- Organised the tests so they are easy to update as the product changes
+- Automated the tricky login cases: sessions, two-factor codes, AWS Cognito sign-in and email verification
+- Split the tests into 7 parallel groups on the build pipeline, with scheduled runs and combined results
+- Posted test results to a Slack channel so the team could spot failures quickly
+- Tests run on Chrome, Firefox, and Safari with automatic screenshots and video recordings when something fails
+
+**Tech:** Playwright, TypeScript, JavaScript, GoCD, Docker, AWS Cognito, GraphQL, Jest
+
+---
+
+### ai-recruitment-platform (Client Project · NDA)
+
+Jobbrella, a recruitment platform I built with Next.js and GPT-3.5 for the Swedish and English markets. Recruiters get AI CV reading, drag-and-drop hiring boards, job posting, interview scheduling and email.
+
+**Key Highlights:**
+- Used AI to read and score CVs and pull out key details, so recruiters can start from a shortlist
+- Built a shared hiring board where recruiters drag candidates between stages and see changes from colleagues live
+- Generated the TypeScript code for talking to the backend from its API specs, instead of writing it by hand
+- Added Swedish and English versions, with the language picked automatically from the company domain
+- Job ads go out to several job boards at once, with tracking for how each one performs
+- Built candidate email with templates, attachments and two-way conversations
+
+**Tech:** Next.js, TypeScript, JavaScript, React, OpenAI, Supabase, Pusher, Tailwind CSS, React Query, Vercel, Postmark
+
+---
+
+### low-code-platform (Client Project · NDA)
+
+A low-code platform: 5 connected apps for building apps visually, managing users and permissions, generating PDFs and billing.
+
+**Key Highlights:**
+- Set up the codebase as 5 connected apps sharing common libraries, so code is written once and reused
+- Built the drag-and-drop visual designer that lets business users create database apps without writing code
+- Built role-based permissions with row-level security, so users only see and edit the data they should
+- Added live updates with SignalR, from notifications to signing out of every open tab at once
+- Built a shared React component library that kept the UI consistent and sped up building new features
+- Added 20+ translation sets, with the language picked automatically from browser settings
+
+**Tech:** React, TypeScript, JavaScript, Redux, Redux-Saga, Nx Monorepo, PrimeReact, ag-Grid, Webpack, SignalR, i18next, Docker, Jest
+
+---
+
+### datapage-engine (Client Project · NDA)
+
+A framework that builds forms, reports, dashboards and sign-in pages straight from database settings. ASP.NET Core backend with a React frontend.
+
+**Key Highlights:**
+- Wrote the data layer that reads and saves records, with validation and business rules built in
+- Built forms for adding, viewing and searching records and for sign-up, with conditional and auto-calculated fields
+- Navigation, login pages, branding and layout are set through configuration instead of code
+- Added file storage on AWS S3, single sign-on and multi-factor login
+- Built reports that display as tables, spreadsheets, or interactive calendars with inline editing
+
+**Tech:** ASP.NET Core, C#, React, TypeScript, JavaScript, Redux, LinqToDB, AutoMapper, PrimeReact, FullCalendar, Docker, Nginx, AWS S3
+
+---
+
+### greenhouse-metrics (Client Project · NDA)
+
+React Native app for iOS and Android that lets greenhouse farmers track plant growth, with an interactive 3D view of each plant.
+
+**Key Highlights:**
+- Built the 3D plant view with touch controls for zooming in and working on individual parts of the plant
+- Works in greenhouses without internet, and syncs to the cloud without losing data once the connection is back
+- Tracks leaf size, stem thickness, fruit and flowering through each growth stage
+- Measurement forms adapt to each crop, such as tomatoes, peppers and cucumbers
+- Added undo for wrong measurements, a change history and locked records to prevent accidental edits
+- Supports 5 languages, with team accounts so staff across farms can work together
+
+**Tech:** React Native, TypeScript, JavaScript, Redux Toolkit, Realm, MongoDB Atlas, AWS Amplify, React Native SVG, i18next, Jest, Detox, Fastlane
+
+---
+
+### test-insight (Client Project · NDA)
+
+A dashboard that tracks failing Playwright tests from the build pipeline, spots tests that fail at random and writes AI prompts to help developers debug. Built in TypeScript with React and Fastify.
+
+**Key Highlights:**
+- Scores each test from 0 to 100 on how consistently it passes or fails across runs
+- Writes a debugging prompt for AI that combines the failure pattern, error history, Playwright docs and suggested fixes
+- Shows pipeline status changes live and picks up new results as soon as a pipeline finishes
+- Pulls test results, errors, screenshots and videos out of the raw pipeline logs
+- Groups tests by pipeline, folder and file, with environment filters and badges on tests that fail at random
+
+**Tech:** React, TypeScript, JavaScript, Fastify, Vite, Zustand, TanStack Query, Semantic UI, SCSS, Node.js, Google OAuth, JWT, SSE, Playwright, GoCD
+
+---
+
 ### yomi-game
 
 A multiplayer strategy board game I built with React and Socket.IO. It plays online in real time or as pass-and-play on one device, and runs on free hosting.
